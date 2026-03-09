@@ -23,11 +23,11 @@ public class LlmChatRequestDto {
     private String imageMimeType;
 
 
-    public LlmChatRequestDto(String userRequest, String systemPrompt, boolean useJson, LlmModel llmModel) {
-        this.userRequest = userRequest;
+    public LlmChatRequestDto(String systemPrompt,ChatRequestDto chatRequestDto) {
+        this.userRequest = chatRequestDto.getRequest();
         this.systemPrompt = systemPrompt;
-        this.useJson = useJson;
-        this.llmModel = llmModel;
+        this.useJson = true;
+        this.llmModel = chatRequestDto.getLlmModel();
     }
 
 

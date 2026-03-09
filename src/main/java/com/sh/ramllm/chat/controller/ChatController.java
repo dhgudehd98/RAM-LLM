@@ -29,6 +29,6 @@ public class ChatController {
             @RequestPart("image") FilePart image) throws IOException {
         String userRequest = "이미지에 내용을 바탕으로, 브랜드명 상품명에 대한 값을 전달해주세요.";
         return chatService.getImageInfo(new ChatRequestDto(userRequest, image, LlmModel.GPT_4o));
-//        return chatService.getImageInfo(new ChatRequestDto(image, LlmModel.GPT_4o));
+
     }
 }
