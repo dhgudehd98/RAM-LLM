@@ -18,4 +18,14 @@ public class GptRequestDto {
     private LlmModel model;
     private Boolean stream;
     private GptResponseFormat response_format;
+
+    @Override
+    public String toString() {
+        return "GptRequestDto{" +
+                "messages=" + messages +
+                ", model=" + model +
+                ", stream=" + stream +
+                ", response_format=" + response_format +
+                '}';
+    }
 }

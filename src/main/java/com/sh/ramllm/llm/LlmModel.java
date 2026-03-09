@@ -8,7 +8,7 @@ import lombok.Getter;
 @Getter
 public enum LlmModel {
     GPT_4o("gpt-4o" ,LlmType.GPT),
-    GEMINI_2_0_FLASH("gemini-2.0-flash", LlmType.GEMINI);
+    GEMINI_2_0_FLASH("gemini-2.0-flash", LlmType. GEMINI);
 
     private String code;
     private LlmType llmType;

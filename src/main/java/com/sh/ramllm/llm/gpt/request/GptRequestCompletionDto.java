@@ -11,5 +11,8 @@ import lombok.Setter;
 @Setter
 public class GptRequestCompletionDto {
     private GptMessageRole role;
-    private String content;
+
+    // 단순 텍스트로 AI 응답을 요청할 떄는 content에 대한 부분을 String으로 두고, 이미지에 대한 부분일때는 Object로 변경
+//    private String content;
+    private Object content;
 }
