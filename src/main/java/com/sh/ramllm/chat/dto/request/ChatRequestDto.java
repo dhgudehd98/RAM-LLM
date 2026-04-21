@@ -13,7 +13,8 @@ import org.springframework.http.codec.multipart.FilePart;
 @Setter
 public class ChatRequestDto {
 
-    private  String request;
+    private String request;
     private FilePart image;
     private LlmModel llmModel;
+
 }

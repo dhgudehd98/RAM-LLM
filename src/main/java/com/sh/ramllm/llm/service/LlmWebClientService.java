@@ -8,5 +8,7 @@ import reactor.core.publisher.Mono;
 public interface LlmWebClientService {
 
     Mono<LlmChatResponseDto> getProductInfo(LlmChatRequestDto requestDto);
+
+    Mono<LlmChatResponseDto> getAgentDecision(LlmChatRequestDto requestDto);
     LlmType getLlmType();
 }

@@ -1,5 +1,6 @@
 package com.sh.ramllm.llm.request;
 
+import com.sh.ramllm.auctionAgent.dto.AgentRequestDecisionDto;
 import com.sh.ramllm.chat.dto.request.ChatRequestDto;
 import com.sh.ramllm.llm.LlmModel;
 import lombok.AllArgsConstructor;
@@ -30,6 +31,10 @@ public class LlmChatRequestDto {
         this.llmModel = chatRequestDto.getLlmModel();
     }
 
-
-
+    public LlmChatRequestDto(String prompt, LlmModel llmModel, AgentRequestDecisionDto dto){
+        this.userRequest = dto.getAgentStrategy();
+        this.systemPrompt = prompt;
+        this.useJson = true;
+        this.llmModel = llmModel;
+    }
 }

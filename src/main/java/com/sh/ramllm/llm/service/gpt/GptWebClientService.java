@@ -28,7 +28,7 @@ public class GptWebClientService implements LlmWebClientService {
     private String gptApiKey;
     @Override
     public Mono<LlmChatResponseDto> getProductInfo(LlmChatRequestDto requestDto) {
-        GptRequestDto gptChatRequestDto = convertGptRequest(requestDto);
+        GptRequestDto gptChatRequestDto = convertProductInfoGptRequest(requestDto);
 
         log.info("====== GPT Request ======");
         log.info(gptChatRequestDto.toString());
@@ -44,11 +44,11 @@ public class GptWebClientService implements LlmWebClientService {
                     });
                 }))
                 .bodyToMono(GptResponseDto.class)
-                .map(gptResponseDto -> new LlmChatResponseDto(gptResponseDto))
-                ;
+                .map(gptResponseDto -> new LlmChatResponseDto(gptResponseDto));
+
     }
 
-    private GptRequestDto convertGptRequest(LlmChatRequestDto llmChatRequestDto) {
+    private GptRequestDto convertProductInfoGptRequest(LlmChatRequestDto llmChatRequestDto) {
         List<GptRequestCompletionDto> messages = new ArrayList<>();
 
         // 요청할 떄 시스템 프롬포트 설정
@@ -90,6 +90,42 @@ public class GptWebClientService implements LlmWebClientService {
 
         return contentList;
     }
+
+    @Override
+    public Mono<LlmChatResponseDto> getAgentDecision(LlmChatRequestDto requestDto) {
+        GptRequestDto gptRequestDto = convertAuctionAgentGptRequest(requestDto);
+
+        return webClient.post()
+                .uri("https://api.openai.com/v1/chat/completions")
+                .header("Authorization", "Bearer " + gptApiKey)
+                .bodyValue(gptRequestDto)
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, (clientResponse -> {
+                    return clientResponse.bodyToMono(String.class).flatMap(body -> {
+                        log.error("Error Response: {}", body);
+                        return Mono.error(new RuntimeException("API 요청 실패: " + body));
+                    });
+                }))
+                .bodyToMono(GptResponseDto.class)
+                .map(gptResponseDto -> new LlmChatResponseDto(gptResponseDto));
+    }
+
+    private GptRequestDto convertAuctionAgentGptRequest(LlmChatRequestDto llmChatRequestDto) {
+        List<GptRequestCompletionDto> messages = new ArrayList<>();
+
+        messages.add(new GptRequestCompletionDto(
+                GptMessageRole.SYSTEM, llmChatRequestDto.getSystemPrompt()
+        ));
+
+        messages.add(new GptRequestCompletionDto(
+                GptMessageRole.USER,
+                llmChatRequestDto.getUserRequest()
+        ));
+
+        return new GptRequestDto(messages, llmChatRequestDto.getLlmModel(), false, new GptResponseFormat("json_object"));
+    }
+
+
 
 
     @Override
